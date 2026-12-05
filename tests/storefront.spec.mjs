@@ -396,13 +396,16 @@ test.describe('Qatar regional brand', () => {
           await page.setViewportSize({ width, height: 900 });
           await page.emulateMedia({ colorScheme: scheme });
           await page.goto(locale.path);
-          await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgb(84, 16, 35)');
-          await expect(page.locator('.hero')).toHaveCSS('background-color', 'rgb(138, 21, 56)');
-          await expect(page.locator('.site-footer')).toHaveCSS('background-color', 'rgb(84, 16, 35)');
-          await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(27, 20, 23)');
-          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('color', 'rgb(84, 16, 35)');
-          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-          await expect(page.locator('.store-panel .sk-button.primary')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(138, 21, 56)' : 'rgb(243, 169, 189)');
+          await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgb(3, 3, 58)');
+          await expect(page.locator('.site-header')).toHaveCSS('border-bottom-color', 'rgb(138, 21, 56)');
+          await expect(page.locator('.store-panel')).toHaveCSS('border-inline-start-color', 'rgb(138, 21, 56)');
+          if (scheme === 'light') await expect(page.locator('.solutions')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+          await expect(page.locator('.hero')).toHaveCSS('background-color', 'rgb(3, 3, 58)');
+          await expect(page.locator('.site-footer')).toHaveCSS('background-color', 'rgb(3, 3, 58)');
+          await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(17, 17, 17)');
+          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('color', 'rgb(255, 255, 255)');
+          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('background-color', 'rgb(30, 107, 208)');
+          await expect(page.locator('.store-panel .sk-button.primary')).toHaveCSS('background-color', 'rgb(30, 107, 208)');
           const image = page.locator('.hero-media img');
           await expect(image).toHaveAttribute('src', locale.key === 'en' ? '../assets/cloud-readiness.webp' : 'assets/cloud-readiness.webp');
           await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
@@ -413,8 +416,8 @@ test.describe('Qatar regional brand', () => {
           expect(ratioError).toBeLessThan(2);
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
           await page.locator('.theme-toggle').click();
-          await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(27, 20, 23)' : 'rgb(255, 255, 255)');
-          await expect(page.locator('.hero')).toHaveCSS('background-color', 'rgb(138, 21, 56)');
+          await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(17, 17, 17)' : 'rgb(255, 255, 255)');
+          await expect(page.locator('.hero')).toHaveCSS('background-color', 'rgb(3, 3, 58)');
         });
       }
     }
