@@ -30,10 +30,10 @@ No DNS, Shopify product, pricing, checkout or theme change is made by this codeb
 ## Brand sources
 
 - Local tokens, components, cards and the feature photograph: [Skunkworks Design System 1.0.0 at 2dfed7b](https://github.com/skunkworks-africa/brand/tree/2dfed7baeec8ff34a3585647a6189e3624606c5c). Load tokens first. Current brand release and navigation guidance were rechecked at `821efe77731e5bd8af88afbb2aa7f8269155ef4d`; the documented release remains 1.0.0.
-- Navigation: [approved inverse master](https://github.com/skunkworks-africa/www/blob/9bd6ef6093472a6b3aa6b559731b64eb2f9c8018/assets/logo-white.svg) on the shared Ink Navy navigation surface, with original proportions and clear space from the [logo guidance](https://brand.skunkworks.africa/logos/).
+- Navigation: [approved inverse master](https://github.com/skunkworks-africa/www/blob/9bd6ef6093472a6b3aa6b559731b64eb2f9c8018/assets/logo-white.svg) on the Qatar near-black navigation surface, with original proportions and clear space from the [logo guidance](https://brand.skunkworks.africa/logos/).
 - Responsive shell: [navigation guidance](https://brand.skunkworks.africa/navigation/) with Qatar destinations, language choice, theme control and native mobile drawer. The grouped footer adapts the brand structure for Qatar. Both languages and themes follow the [accessibility guidance](https://brand.skunkworks.africa/accessibility/).
 
-- Qatar market accent: Qatar maroon (`#8A1538`) is confined to small decorative borders and rules. White content surfaces, Ink Navy shells, Skunk Blue actions and the neutral light/dark semantic roles remain the shared Skunkworks identity. The original hero photograph uses its intrinsic aspect ratio on desktop and mobile. The storefront's dedicated navigation menu mirrors the corporate site's five English destinations, while retaining native catalogue, account, cart and store-contact functionality.
+- Qatar market accent: Qatar maroon (`#8A1538`) is confined to small decorative borders and rules. White content surfaces, near-black (`#111111`) header and hero, a white hero action and restrained maroon accents define the Qatar banner treatment. Other Group surfaces, actions and neutral light/dark semantic roles remain unchanged. The original hero photograph uses its intrinsic aspect ratio on desktop and mobile. The storefront's dedicated navigation menu mirrors the corporate site's five English destinations, while retaining native catalogue, account, cart and store-contact functionality.
 
 ## Checks
 
