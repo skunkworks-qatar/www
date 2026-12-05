@@ -387,3 +387,36 @@ for (const locale of locales) {
     await expect(page.locator('#mobile-menu')).toBeHidden();
   });
 }
+
+test.describe('Qatar regional brand', () => {
+  for (const locale of locales) {
+    for (const scheme of ['light', 'dark']) {
+      for (const width of [320, 1440]) {
+        test(locale.language + ' regional palette and intrinsic hero at ' + width + 'px (' + scheme + ')', async ({ page }) => {
+          await page.setViewportSize({ width, height: 900 });
+          await page.emulateMedia({ colorScheme: scheme });
+          await page.goto(locale.path);
+          await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgb(84, 16, 35)');
+          await expect(page.locator('.hero')).toHaveCSS('background-color', 'rgb(138, 21, 56)');
+          await expect(page.locator('.site-footer')).toHaveCSS('background-color', 'rgb(84, 16, 35)');
+          await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(27, 20, 23)');
+          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('color', 'rgb(84, 16, 35)');
+          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+          await expect(page.locator('.store-panel .sk-button.primary')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(138, 21, 56)' : 'rgb(243, 169, 189)');
+          const image = page.locator('.hero-media img');
+          await expect(image).toHaveAttribute('src', locale.key === 'en' ? '../assets/cloud-readiness.webp' : 'assets/cloud-readiness.webp');
+          await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
+          const ratioError = await image.evaluate(el => {
+            const rect = el.getBoundingClientRect();
+            return Math.abs(rect.height - rect.width * el.naturalHeight / el.naturalWidth);
+          });
+          expect(ratioError).toBeLessThan(2);
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+          await page.locator('.theme-toggle').click();
+          await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(27, 20, 23)' : 'rgb(255, 255, 255)');
+          await expect(page.locator('.hero')).toHaveCSS('background-color', 'rgb(138, 21, 56)');
+        });
+      }
+    }
+  }
+});
