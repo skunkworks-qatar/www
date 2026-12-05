@@ -404,7 +404,7 @@ test.describe('Qatar regional brand', () => {
           await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
           await expect(page.locator('.store-panel .sk-button.primary')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(138, 21, 56)' : 'rgb(243, 169, 189)');
           const image = page.locator('.hero-media img');
-          await expect(image).toHaveAttribute('src', /cloud-readiness\.webp$/);
+          await expect(image).toHaveAttribute('src', locale.key === 'en' ? '../assets/cloud-readiness.webp' : 'assets/cloud-readiness.webp');
           await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
           const ratioError = await image.evaluate(el => {
             const rect = el.getBoundingClientRect();
