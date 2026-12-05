@@ -171,7 +171,7 @@ html:has(.nav-drawer[open]) { overflow: hidden; }
 .sk-button:hover { opacity: 1; text-decoration: underline; text-underline-offset: .22em; }
 .hero-quote { font-size: .9375rem; text-decoration: underline; }
 .hero-media { border-radius: var(--sk-radius); overflow: hidden; }
-.hero-media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.hero-media img { width: 100%; height: auto; object-fit: contain; }
 
 .section-heading { margin-bottom: var(--sk-space-6); }
 .section-heading p, .services-grid p { max-width: 68ch; margin-top: var(--sk-space-3); color: var(--sk-muted); }
@@ -265,7 +265,6 @@ html:lang(ar) .location { font-family: var(--sk-font); }
   .hero-layout, .contact-layout, .about-layout, .solutions-grid, .services-grid, .approach-grid, .store-panel { grid-template-columns: minmax(0, 1fr); }
   .about-layout { gap: var(--sk-space-6); }
   .hero-layout { gap: var(--sk-space-6); }
-  .hero-media img { aspect-ratio: 2.5 / 1; }
   .services-grid { gap: var(--sk-space-6); }
 }
 
@@ -277,3 +276,94 @@ html:lang(ar) .location { font-family: var(--sk-font); }
   .footer-nav { grid-template-columns: minmax(0, 1fr); gap: var(--sk-space-6); }
   .nav-drawer { padding: var(--sk-space-4); }
 }
+
+/* Skunkworks Qatar regional extension — load after the vendored design system.
+   Master brand, spacing, typography, motion and functional colours stay intact. */
+:root {
+  --qa-maroon: #8a1538;
+  --qa-deep: #541023;
+  --qa-pearl: #ffffff;
+  --qa-desert-pearl: #f7f3f4;
+  --qa-rose: #f3a9bd;
+  --qa-muted: #65545a;
+  --qa-line: #e4d9dd;
+  --qa-control: #75636a;
+  --qa-on-dark-muted: #f1dde4;
+  --qa-accent: var(--qa-maroon);
+  --qa-accent-hover: var(--qa-deep);
+  --qa-on-action: var(--qa-pearl);
+  --sk-bg: var(--qa-pearl);
+  --sk-surface: var(--qa-desert-pearl);
+  --sk-layer: #fbf8f9;
+  --sk-text: var(--sk-group-graphite);
+  --sk-muted: var(--qa-muted);
+  --sk-border: var(--qa-line);
+  --sk-control-border: var(--qa-control);
+  --sk-action: var(--qa-accent);
+  --sk-on-action: var(--qa-on-action);
+  --sk-hover: #efe3e7;
+}
+:root[data-theme='dark'] {
+  --qa-accent: var(--qa-rose);
+  --qa-accent-hover: #ffd3df;
+  --qa-on-action: #2a101a;
+  --sk-bg: #1b1417;
+  --sk-surface: #23161b;
+  --sk-layer: #2c1d23;
+  --sk-text: #f8f3f5;
+  --sk-muted: #d4c1c8;
+  --sk-border: #59434b;
+  --sk-control-border: #a58b95;
+  --sk-action: var(--qa-accent);
+  --sk-on-action: var(--qa-on-action);
+  --sk-hover: #3c2a32;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --qa-accent: var(--qa-rose);
+    --qa-accent-hover: #ffd3df;
+    --qa-on-action: #2a101a;
+    --sk-bg: #1b1417;
+    --sk-surface: #23161b;
+    --sk-layer: #2c1d23;
+    --sk-text: #f8f3f5;
+    --sk-muted: #d4c1c8;
+    --sk-border: #59434b;
+    --sk-control-border: #a58b95;
+    --sk-action: var(--qa-accent);
+    --sk-on-action: var(--qa-on-action);
+    --sk-hover: #3c2a32;
+  }
+}
+.site-header, .contact, .site-footer { background: var(--qa-deep); }
+.hero { background: var(--qa-maroon); }
+.hero-summary, .hero-topics, .location, .brand strong,
+.contact p, .footer-brand p, .site-footer a, .footer-store-note,
+.footer-bottom { color: var(--qa-on-dark-muted); }
+.location::before, .hero-topics li::before { background: var(--qa-rose); }
+.nav-store, .menu-toggle, .theme-toggle { border-color: var(--qa-on-dark-muted); }
+.sk-button.primary {
+  --sk-action: var(--qa-accent);
+  --sk-on-action: var(--qa-on-action);
+}
+.sk-button.primary:hover {
+  background: var(--qa-accent-hover);
+  border-color: var(--qa-accent-hover);
+  color: var(--qa-on-action);
+}
+.hero .sk-button.primary, .contact .light-action {
+  --sk-action: var(--qa-pearl);
+  --sk-on-action: var(--qa-deep);
+  background: var(--qa-pearl);
+  color: var(--qa-deep);
+  border-color: var(--qa-pearl);
+}
+.hero .sk-button.primary:hover, .contact .light-action:hover {
+  background: var(--qa-rose);
+  border-color: var(--qa-rose);
+  color: var(--qa-deep);
+}
+.text-link, .solution-icon, .step-number,
+.section-heading .eyebrow, .store-panel .eyebrow { color: var(--qa-accent); }
+.about-copy .about-note, .store-panel { border-inline-start-color: var(--qa-accent); }
+.service-item { border-block-start-color: var(--qa-accent); }
