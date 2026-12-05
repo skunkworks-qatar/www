@@ -423,3 +423,55 @@ test.describe('Qatar regional brand', () => {
     }
   }
 });
+
+test.describe('Qatar single-row mobile header', () => {
+  for (const locale of locales) {
+    for (const scheme of ['light', 'dark']) {
+      for (const width of [320, 390, 402, 430]) {
+        test(locale.language + ' keeps brand and all controls aligned at ' + width + 'px (' + scheme + ')', async ({ page }, testInfo) => {
+          await page.setViewportSize({ width, height: 844 });
+          await page.emulateMedia({ colorScheme: scheme });
+          await page.goto(locale.path);
+          const header = page.locator('.site-header .header-inner');
+          const brand = header.locator('.brand');
+          const logo = brand.locator('img');
+          const language = header.locator('.language-switch');
+          const theme = header.locator('.theme-toggle');
+          const menu = header.locator('.menu-toggle');
+          await expect(page.locator('#site-nav')).toBeHidden();
+          for (const element of [brand, logo, language, theme, menu]) {
+            await expect(element).toBeVisible();
+          }
+          await expect(menu).toHaveAccessibleName(contentLocales[locale.key].menu);
+          const bounds = await Promise.all([brand, logo, language, theme, menu].map(element => element.boundingBox()));
+          const [brandBox, logoBox, languageBox, themeBox, menuBox] = bounds;
+          const headerBox = await header.boundingBox();
+          const centres = bounds.slice(1).map(box => box.y + box.height / 2);
+          expect(Math.max(...centres) - Math.min(...centres)).toBeLessThanOrEqual(2);
+          expect(logoBox.height).toBeGreaterThanOrEqual(32);
+          expect(headerBox.height).toBeLessThanOrEqual(80);
+          for (const box of [languageBox, themeBox, menuBox]) {
+            expect(box.width).toBeGreaterThanOrEqual(44);
+            expect(box.height).toBeGreaterThanOrEqual(44);
+          }
+          const ordered = [brandBox, languageBox, themeBox, menuBox].sort((a, b) => a.x - b.x);
+          for (let i = 0; i < ordered.length; i++) {
+            expect(ordered[i].x).toBeGreaterThanOrEqual(-0.5);
+            expect(ordered[i].x + ordered[i].width).toBeLessThanOrEqual(width + 0.5);
+            if (i) expect(ordered[i - 1].x + ordered[i - 1].width).toBeLessThanOrEqual(ordered[i].x + 0.5);
+          }
+          expect(await brand.locator('bdi').evaluate(el => el.getClientRects().length)).toBe(1);
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+          if (width === 390 || width === 402) {
+            await header.screenshot({ path: testInfo.outputPath('inline-header-' + locale.language + '-' + scheme + '-' + width + '.png') });
+          }
+          await menu.click();
+          await expect(page.locator('#mobile-menu')).toBeVisible();
+          await page.keyboard.press('Escape');
+          await expect(menu).toBeFocused();
+          await expect(page.locator('#mobile-menu')).toBeHidden();
+        });
+      }
+    }
+  }
+});
