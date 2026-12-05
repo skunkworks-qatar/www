@@ -231,7 +231,7 @@ test('system theme is followed until a choice is made, then persists across lang
 });
 
 for (const locale of locales) {
-  test(locale.language + ' links stay within Qatar and avoid an unconnected store', async ({ page }) => {
+  test(locale.language + ' links stay within Qatar or the allowlisted Academy ecosystem', async ({ page }) => {
     await page.goto(locale.path);
     const links = await page.locator('a').evaluateAll((anchors) =>
       anchors.map((anchor) => ({ href: anchor.href, raw: anchor.getAttribute('href') }))
@@ -251,13 +251,15 @@ for (const locale of locales) {
         expect(commerce.ready).toBe(true);
         expect(url.protocol).toBe('https:');
         expect(['/', '/collections/all', '/policies/privacy-policy']).toContain(url.pathname);
+      } else if (Object.values(destinations.academy).includes(href)) {
+        expect(url.protocol).toBe('https:');
       } else {
         expect(url.origin).toBe(new URL(page.url()).origin);
         expect(['/', '/en/']).toContain(url.pathname);
         if (raw.startsWith('#')) expect(await page.locator(raw).count()).toBe(1);
       }
     }
-    const storeLink = page.locator('#site-nav a').last();
+    const storeLink = page.locator('#site-nav > .nav-store');
     await expect(storeLink).toHaveAttribute('href', commerce.ready ? destinations.store : '#store');
     if (commerce.ready) {
       await expect(page.locator('.store-status')).toHaveCount(0);
@@ -289,7 +291,7 @@ for (const locale of locales) {
           links: [...doc.querySelectorAll('a')].map((anchor) => anchor.getAttribute('href')),
           pending: !!doc.querySelector('.store-status'),
           action: doc.querySelector('.store-action')?.getAttribute('href'),
-          headerStore: doc.querySelector('#site-nav a:last-child')?.getAttribute('href'),
+          headerStore: doc.querySelector('#site-nav > .nav-store')?.getAttribute('href'),
           catalogueControls: doc.querySelectorAll('.product, data[value], form, [id^="qty-"]').length
         };
       }, html);
@@ -473,5 +475,62 @@ test.describe('Qatar single-row mobile header', () => {
         });
       }
     }
+  }
+});
+
+test.describe('Academy ecosystem navigation', () => {
+  for (const locale of locales) {
+    test(locale.language + ' desktop disclosure, focus and verified destinations', async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(locale.path);
+      const menu = page.locator('#site-nav .academy-menu');
+      const summary = menu.locator('summary');
+      await expect(summary).toHaveText(contentLocales[locale.key].academy);
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      await expect(menu).toHaveAttribute('open', '');
+      for (const [key, url] of Object.entries(destinations.academy)) {
+        const link = menu.locator('a[href="' + url + '"]');
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAccessibleName(contentLocales[locale.key][key]);
+        await expect(page.locator('.academy-footer a[href="' + url + '"]')).toHaveCount(1);
+      }
+      await expectAccessible(page);
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Escape');
+      await expect(menu).not.toHaveAttribute('open', '');
+      await expect(summary).toBeFocused();
+      await summary.click();
+      await page.locator('#site-nav a[href="#about"]').click();
+      await expect(menu).not.toHaveAttribute('open', '');
+      await expect(page).toHaveURL(/#about$/);
+    });
+    test(locale.language + ' mobile drawer exposes Academy without changing the header', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(locale.path);
+      await page.locator('.menu-toggle').click();
+      const menu = page.locator('.drawer-nav .academy-menu');
+      await menu.locator('summary').click();
+      for (const url of Object.values(destinations.academy)) {
+        await expect(menu.locator('a[href="' + url + '"]')).toBeVisible();
+      }
+      await expectAccessible(page);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#mobile-menu')).toBeHidden();
+      await expect(page.locator('.menu-toggle')).toBeFocused();
+      await expect(page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    });
+    test(locale.language + ' native Academy disclosure works without JavaScript', async ({ browser }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+      try {
+        const page = await context.newPage();
+        await page.goto('http://127.0.0.1:4173' + locale.path);
+        const menu = page.locator('#site-nav .academy-menu');
+        await menu.locator('summary').click();
+        await expect(menu.locator('a[href="' + destinations.academy.academyCourses + '"]')).toBeVisible();
+      } finally {
+        await context.close();
+      }
+    });
   }
 });
