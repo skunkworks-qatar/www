@@ -336,6 +336,8 @@ html:lang(ar) .location { font-family: var(--sk-font); }
    The vendored semantic tokens retain automatic and explicit dark-mode states. */
 :root {
   --qa-maroon: #8a1538;
+  --qa-banner-bg: #111111;
+  --qa-banner-fg: var(--sk-group-white);
 }
 :root:not([data-theme='dark']) {
   --sk-surface: var(--sk-group-white);
@@ -356,8 +358,12 @@ html:lang(ar) .location { font-family: var(--sk-font); }
 .site-header {
   border-block-end: 3px solid var(--qa-maroon);
 }
-.hero, .contact, .site-header, .site-footer {
+.contact, .site-footer {
   background: var(--sk-group-ink-navy);
+}
+.site-header, .hero {
+  background: var(--qa-banner-bg);
+  color: var(--qa-banner-fg);
 }
 .about-copy .about-note, .store-panel {
   border-inline-start-color: var(--qa-maroon);
@@ -376,4 +382,16 @@ html:lang(ar) .location { font-family: var(--sk-font); }
 .sk-button.primary:hover {
   background: #1558b0;
   border-color: #1558b0;
+}
+
+/* A monochrome banner keeps the approved inverse logo and photography intact.
+   Only the hero action is inverted; other primary actions retain their roles. */
+.hero .sk-button.primary {
+  --sk-action: var(--qa-banner-fg);
+  --sk-on-action: var(--qa-banner-bg);
+}
+.hero .sk-button.primary:hover {
+  background: #e5e5e5;
+  border-color: #e5e5e5;
+  color: var(--qa-banner-bg);
 }
