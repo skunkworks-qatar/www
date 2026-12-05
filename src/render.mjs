@@ -16,7 +16,7 @@ const icons = {
 };
 const latin = (text) => `<bdi lang="en" dir="ltr">${escape(text)}</bdi>`;
 const prose = (text, copy) => copy.language === 'ar'
-  ? escape(text).replace(/Microsoft 365|Skunkworks|Office|Windows/g, (name) => latin(name))
+  ? escape(text).replace(/Microsoft 365|Skunkworks Academy|Skunkworks|Office|Windows/g, (name) => latin(name))
   : escape(text);
 const enquiry = (text) => `${destinations.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -26,9 +26,22 @@ function brand(copy, prefix) {
         <span>${latin('Skunkworks')} <strong>${escape(copy.country)}</strong></span>
       </a>`;
 }
+function academyLinks(copy) {
+  return Object.entries(destinations.academy).map(([key, href]) =>
+    `<a${key === 'academyPortal' ? ' class="academy-account-link"' : ''} href="${href}">${prose(copy[key], copy)} ${arrow}</a>`).join('\n          ');
+}
+function academyNavigation(copy) {
+  return `<details class="academy-menu">
+          <summary>${escape(copy.academy)} <span aria-hidden="true" class="academy-chevron"></span></summary>
+          <div class="academy-panel">
+          ${academyLinks(copy)}
+          </div>
+        </details>`;
+}
 function navigation(copy, storeReady) {
-  return ['about', 'solutions', 'services', 'contact'].map((key) =>
+  return ['about', 'solutions', 'services'].map((key) =>
     `<a href="#${key}">${escape(copy[key])}</a>`).join('\n        ') +
+    `\n        ${academyNavigation(copy)}\n        <a href="#contact">${escape(copy.contact)}</a>` +
     `\n        <a class="nav-store" href="${storeReady ? destinations.store : '#store'}"${storeReady ? ' ' + external : ''}>${escape(copy.store)}${storeReady ? ' ' + arrow : ''}</a>`;
 }
 function contactLinks(copy, button = false) {
@@ -76,9 +89,9 @@ export function renderPage(copy, { storeReady = commerce.ready } = {}) {
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/tokens.css">
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/components.css">
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/cards.css">
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=20261205-mobile-header">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=20261205-academy-navigation">
   <script id="site-copy" type="application/json">${runtime}</script>
-  <script defer src="${prefix}assets/site.js"></script>
+  <script defer src="${prefix}assets/site.js?v=20261205-academy-navigation"></script>
 </head>
 <body id="home" tabindex="-1">
   <a class="skip-link" href="#main">${escape(copy.skip)}</a>
@@ -224,6 +237,10 @@ export function renderPage(copy, { storeReady = commerce.ready } = {}) {
           ${storeReady ? `<a href="${destinations.storeProducts}" ${external}>${escape(copy.storeProducts)} ${arrow}</a>
           <a href="${destinations.storePrivacy}" ${external}>${escape(copy.storePrivacy)} ${arrow}</a>` : `<p class="footer-store-note">${escape(copy.storeFooterPending)}</p>
           <a href="${enquiry(copy.storeDraft)}" ${external}>${escape(copy.storeEnquiry)} ${arrow}</a>`}
+        </div>
+        <div class="footer-column academy-footer">
+          <h3>${prose(copy.academyFooter, copy)}</h3>
+          ${academyLinks(copy)}
         </div>
       </nav>
     </div>
