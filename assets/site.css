@@ -277,93 +277,49 @@ html:lang(ar) .location { font-family: var(--sk-font); }
   .nav-drawer { padding: var(--sk-space-4); }
 }
 
-/* Skunkworks Qatar regional extension — load after the vendored design system.
-   Master brand, spacing, typography, motion and functional colours stay intact. */
+/* Qatar market accent: shared group colours remain the primary identity.
+   Keep maroon on small decorative rules, not large surfaces or primary actions.
+   The vendored semantic tokens retain automatic and explicit dark-mode states. */
 :root {
   --qa-maroon: #8a1538;
-  --qa-deep: #541023;
-  --qa-pearl: #ffffff;
-  --qa-desert-pearl: #f7f3f4;
-  --qa-rose: #f3a9bd;
-  --qa-muted: #65545a;
-  --qa-line: #e4d9dd;
-  --qa-control: #75636a;
-  --qa-on-dark-muted: #f1dde4;
-  --qa-accent: var(--qa-maroon);
-  --qa-accent-hover: var(--qa-deep);
-  --qa-on-action: var(--qa-pearl);
-  --sk-bg: var(--qa-pearl);
-  --sk-surface: var(--qa-desert-pearl);
-  --sk-layer: #fbf8f9;
-  --sk-text: var(--sk-group-graphite);
-  --sk-muted: var(--qa-muted);
-  --sk-border: var(--qa-line);
-  --sk-control-border: var(--qa-control);
-  --sk-action: var(--qa-accent);
-  --sk-on-action: var(--qa-on-action);
-  --sk-hover: #efe3e7;
 }
-:root[data-theme='dark'] {
-  --qa-accent: var(--qa-rose);
-  --qa-accent-hover: #ffd3df;
-  --qa-on-action: #2a101a;
-  --sk-bg: #1b1417;
-  --sk-surface: #23161b;
-  --sk-layer: #2c1d23;
-  --sk-text: #f8f3f5;
-  --sk-muted: #d4c1c8;
-  --sk-border: #59434b;
-  --sk-control-border: #a58b95;
-  --sk-action: var(--qa-accent);
-  --sk-on-action: var(--qa-on-action);
-  --sk-hover: #3c2a32;
+:root:not([data-theme='dark']) {
+  --sk-surface: var(--sk-group-white);
+  --sk-layer: var(--sk-group-white);
+  --sk-text: var(--sk-group-graphite);
+  --sk-muted: var(--sk-group-slate-text);
+  --sk-border: var(--sk-group-steel-gray);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --qa-accent: var(--qa-rose);
-    --qa-accent-hover: #ffd3df;
-    --qa-on-action: #2a101a;
-    --sk-bg: #1b1417;
-    --sk-surface: #23161b;
-    --sk-layer: #2c1d23;
-    --sk-text: #f8f3f5;
-    --sk-muted: #d4c1c8;
-    --sk-border: #59434b;
-    --sk-control-border: #a58b95;
-    --sk-action: var(--qa-accent);
-    --sk-on-action: var(--qa-on-action);
-    --sk-hover: #3c2a32;
+    --sk-surface: #202020;
+    --sk-layer: #171717;
+    --sk-text: #f5f5f5;
+    --sk-muted: #b8b8b8;
+    --sk-border: #454545;
   }
 }
-.site-header, .contact, .site-footer { background: var(--qa-deep); }
-.hero { background: var(--qa-maroon); }
-.hero-summary, .hero-topics, .location, .brand strong,
-.contact p, .footer-brand p, .site-footer a, .footer-store-note,
-.footer-bottom { color: var(--qa-on-dark-muted); }
-.location::before, .hero-topics li::before { background: var(--qa-rose); }
-.nav-store, .menu-toggle, .theme-toggle { border-color: var(--qa-on-dark-muted); }
+.site-header {
+  border-block-end: 3px solid var(--qa-maroon);
+}
+.hero, .contact, .site-header, .site-footer {
+  background: var(--sk-group-ink-navy);
+}
+.about-copy .about-note, .store-panel {
+  border-inline-start-color: var(--qa-maroon);
+}
+.solutions, .approach {
+  border-block: 1px solid var(--sk-border);
+}
+.hero-media img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
 .sk-button.primary {
-  --sk-action: var(--qa-accent);
-  --sk-on-action: var(--qa-on-action);
+  --sk-action: var(--sk-group-skunk-blue);
+  --sk-on-action: var(--sk-group-white);
 }
 .sk-button.primary:hover {
-  background: var(--qa-accent-hover);
-  border-color: var(--qa-accent-hover);
-  color: var(--qa-on-action);
+  background: #1558b0;
+  border-color: #1558b0;
 }
-.hero .sk-button.primary, .contact .light-action {
-  --sk-action: var(--qa-pearl);
-  --sk-on-action: var(--qa-deep);
-  background: var(--qa-pearl);
-  color: var(--qa-deep);
-  border-color: var(--qa-pearl);
-}
-.hero .sk-button.primary:hover, .contact .light-action:hover {
-  background: var(--qa-rose);
-  border-color: var(--qa-rose);
-  color: var(--qa-deep);
-}
-.text-link, .solution-icon, .step-number,
-.section-heading .eyebrow, .store-panel .eyebrow { color: var(--qa-accent); }
-.about-copy .about-note, .store-panel { border-inline-start-color: var(--qa-accent); }
-.service-item { border-block-start-color: var(--qa-accent); }
