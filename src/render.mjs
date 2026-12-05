@@ -76,7 +76,7 @@ export function renderPage(copy, { storeReady = commerce.ready } = {}) {
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/tokens.css">
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/components.css">
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/cards.css">
-  <link rel="stylesheet" href="${prefix}assets/site.css">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=20261205-mobile-header">
   <script id="site-copy" type="application/json">${runtime}</script>
   <script defer src="${prefix}assets/site.js"></script>
 </head>
@@ -95,7 +95,7 @@ export function renderPage(copy, { storeReady = commerce.ready } = {}) {
           <span class="sr-only theme-label">${escape(copy.runtime.darkThemeLabel)}</span>
         </button>
         <button class="menu-toggle" type="button" hidden aria-controls="mobile-menu" aria-expanded="false">
-          <span class="menu-icon" aria-hidden="true"></span> ${escape(copy.menu)}
+          <span class="menu-icon" aria-hidden="true"></span><span class="sr-only">${escape(copy.menu)}</span>
         </button>
       </div>
     </div>
