@@ -76,7 +76,7 @@ export function renderPage(copy, { storeReady = commerce.ready } = {}) {
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/tokens.css">
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/components.css">
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/cards.css">
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=20261205-mobile-header">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=20261205-monochrome-banners">
   <script id="site-copy" type="application/json">${runtime}</script>
   <script defer src="${prefix}assets/site.js"></script>
 </head>
