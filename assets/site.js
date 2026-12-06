@@ -29,6 +29,7 @@ function closeDrawer(restoreFocus = true) {
 if (typeof drawer.showModal === 'function') {
   function syncMenu() {
     const active = document.activeElement;
+    if (narrow.matches) nav.querySelector('.academy-menu').open = false;
     const wasOpen = drawer.open;
     if (!narrow.matches) closeDrawer(false);
     menu.hidden = !narrow.matches;
@@ -50,6 +51,7 @@ if (typeof drawer.showModal === 'function') {
   drawer.addEventListener('close', () => {
     menu.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('drawer-open');
+    drawer.querySelector('.academy-menu').open = false;
   });
   drawer.addEventListener('click', (event) => {
     if (event.target === drawer) {
@@ -74,6 +76,23 @@ if (typeof drawer.showModal === 'function') {
   syncMenu();
 }
 
+// Native disclosure is usable without JavaScript. Escape and outside-click
+// dismissal enhance desktop navigation.
+const academyMenu = nav.querySelector('.academy-menu');
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && academyMenu.open && !drawer.open) {
+    event.preventDefault();
+    academyMenu.open = false;
+    academyMenu.querySelector('summary').focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (academyMenu.open && !academyMenu.contains(event.target)) {
+    const restoreFocus = academyMenu.contains(document.activeElement);
+    academyMenu.open = false;
+    if (restoreFocus) academyMenu.querySelector('summary').focus();
+  }
+});
 const themeToggle = document.querySelector('.theme-toggle');
 function syncThemeLabel() {
   const theme = document.documentElement.dataset.theme;
