@@ -199,9 +199,17 @@ html:has(.nav-drawer[open]) { overflow: hidden; }
 .section-heading { margin-bottom: var(--sk-space-6); }
 .section-heading p, .services-grid p { max-width: 68ch; margin-top: var(--sk-space-3); color: var(--sk-muted); }
 /* Company content uses the same brand surfaces and rhythm as the hero. */
-.hero-topics { display: flex; flex-wrap: wrap; gap: var(--sk-space-4) var(--sk-space-8); list-style: none; margin: 0; padding: var(--sk-space-6) 0; border-block-start: 1px solid rgb(212 212 212 / .3); color: var(--qa-silver); font-size: .875rem; }
-.hero-topics li { display: inline-flex; align-items: center; gap: var(--sk-space-3); }
-.hero-topics li::before { content: ''; inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--qa-maroon); }
+.topic-band { background: var(--qa-deep-maroon); color: var(--qa-banner-fg); }
+.hero-topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.hero-topics li + li { border-inline-start: 1px solid rgb(255 255 255 / .32); }
+.hero-topics a { display: flex; align-items: center; justify-content: center; gap: .65rem; min-block-size: 4.25rem; block-size: 100%; padding: .65rem .5rem; text-align: center; text-decoration: none; font-weight: 600; }
+.hero-topics a:hover, .hero-topics a:focus-visible { text-decoration: underline; background: var(--qa-maroon); }
+.hero .hero-topics a:focus-visible { outline-offset: -4px; }
+.hero-topics svg { flex: none; inline-size: 1.4rem; block-size: 1.4rem; }
+@media (max-width: 40rem) {
+  .topic-band .shell { padding-inline: 0; }
+  .hero-topics a { flex-direction: column; gap: .25rem; font-size: .8125rem; line-height: 1.4; }
+}
 .eyebrow { font-size: .75rem; font-weight: 650; line-height: 1.5; letter-spacing: .09em; text-transform: uppercase; color: var(--sk-muted); }
 .section-heading .eyebrow { margin: 0 0 var(--sk-space-3); }
 .section-heading h2 { max-inline-size: 22ch; }
@@ -364,15 +372,9 @@ html:lang(ar) .location { font-family: var(--sk-font); }
   aspect-ratio: auto;
   object-fit: contain;
 }
-.hero .sk-button.primary {
-  --sk-action: var(--qa-banner-fg);
-  --sk-on-action: var(--qa-banner-bg);
-}
-.hero .sk-button.primary:hover {
-  background: #e5e5e5;
-  border-color: #e5e5e5;
-  color: var(--qa-banner-bg);
-}
+.hero { background-image: radial-gradient(ellipse at 85% 12%, rgb(138 21 56 / .17), transparent 53%); }
+html[dir="rtl"] .hero { background-image: radial-gradient(ellipse at 15% 12%, rgb(138 21 56 / .17), transparent 53%); }
+.hero .sk-button.primary { border-color: var(--qa-maroon-tint); }
 
 /* Native disclosure follows the shared Design System navigation pattern.
    The approved inverse master and near-black header remain unchanged. */

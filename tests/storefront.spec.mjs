@@ -408,8 +408,8 @@ test.describe('Qatar regional brand', () => {
           await expect(page.locator('.site-footer')).toHaveCSS('background-color', 'rgb(17, 17, 17)');
           await expect(page.locator('.contact')).toHaveCSS('background-color', 'rgb(17, 17, 17)');
           await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(17, 17, 17)');
-          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('color', 'rgb(17, 17, 17)');
-          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('color', 'rgb(255, 255, 255)');
+          await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('background-color', 'rgb(138, 21, 56)');
           const storeAction = page.locator('.store-panel .sk-button.primary');
           await expect(storeAction).toHaveCSS('background-color', 'rgb(138, 21, 56)');
           await expect(storeAction).toHaveCSS('color', 'rgb(255, 255, 255)');
@@ -418,6 +418,11 @@ test.describe('Qatar regional brand', () => {
           await storeAction.hover();
           await expect(storeAction).toHaveCSS('background-color', 'rgb(111, 16, 45)');
           expect(await page.locator('.hero .location').evaluate(el => getComputedStyle(el, '::before').backgroundColor)).toBe('rgb(138, 21, 56)');
+          await expect(page.locator('.topic-band')).toHaveCSS('background-color', 'rgb(111, 16, 45)');
+          for (const section of ['solutions', 'approach', 'services']) {
+            await expect(page.locator(`.hero-topics a[href="#${section}"]`)).toBeVisible();
+            await expect(page.locator(`#${section} h2`)).toBeVisible();
+          }
           const image = page.locator('.hero-media img');
           await expect(image).toHaveAttribute('src', locale.key === 'en' ? '../assets/data-centre-hero.webp' : 'assets/data-centre-hero.webp');
           await expect(image).toHaveAttribute('width', '1536');
