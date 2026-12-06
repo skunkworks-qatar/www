@@ -56,7 +56,7 @@ async function expectCompanyHomepage(page) {
   await expect(page.locator('#solutions article.solution-card')).toHaveCount(3);
   await expect(page.locator('#services article.service-item')).toHaveCount(3);
   await expect(page.locator('#approach ol.approach-grid > li')).toHaveCount(3);
-  await expect(page.locator('.hero-media img')).toHaveAttribute('src', /assets\/cloud-readiness\.webp$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', destinations.site + 'assets/data-centre-hero.webp');
   await expect(page.locator('.product, data[value], form, [id^="qty-"], .unit-price, .catalogue-tools')).toHaveCount(0);
   expect(await page.locator('main').innerText()).not.toMatch(/QAR\s*[\d٠-٩]|[\d٠-٩][\d٠-٩٬,.\s]*ر\.ق\.?/);
   // Existing bookmarks still arrive at the new store introduction.
@@ -409,8 +409,11 @@ test.describe('Qatar regional brand', () => {
           await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
           await expect(page.locator('.store-panel .sk-button.primary')).toHaveCSS('background-color', 'rgb(30, 107, 208)');
           const image = page.locator('.hero-media img');
-          await expect(image).toHaveAttribute('src', locale.key === 'en' ? '../assets/cloud-readiness.webp' : 'assets/cloud-readiness.webp');
-          await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
+          await expect(image).toHaveAttribute('src', locale.key === 'en' ? '../assets/data-centre-hero.webp' : 'assets/data-centre-hero.webp');
+          await expect(image).toHaveAttribute('width', '1536');
+          await expect(image).toHaveAttribute('height', '864');
+          await image.evaluate(el => el.decode());
+          expect(await image.evaluate(el => [el.naturalWidth, el.naturalHeight])).toEqual([1536, 864]);
           const ratioError = await image.evaluate(el => {
             const rect = el.getBoundingClientRect();
             return Math.abs(rect.height - rect.width * el.naturalHeight / el.naturalWidth);
