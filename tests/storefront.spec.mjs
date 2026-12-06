@@ -518,7 +518,7 @@ test.describe('Academy ecosystem navigation', () => {
       await page.keyboard.press('Escape');
       await expect(page.locator('#mobile-menu')).toBeHidden();
       await expect(page.locator('.menu-toggle')).toBeFocused();
-      await expect(page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     });
     test(locale.language + ' native Academy disclosure works without JavaScript', async ({ browser }) => {
       const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
