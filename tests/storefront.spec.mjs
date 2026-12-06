@@ -406,10 +406,18 @@ test.describe('Qatar regional brand', () => {
           if (scheme === 'light') await expect(page.locator('.solutions')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
           await expect(page.locator('.hero')).toHaveCSS('background-color', 'rgb(17, 17, 17)');
           await expect(page.locator('.site-footer')).toHaveCSS('background-color', 'rgb(17, 17, 17)');
+          await expect(page.locator('.contact')).toHaveCSS('background-color', 'rgb(17, 17, 17)');
           await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(17, 17, 17)');
           await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('color', 'rgb(255, 255, 255)');
           await expect(page.locator('.hero .sk-button.primary')).toHaveCSS('background-color', 'rgb(138, 21, 56)');
-          await expect(page.locator('.store-panel .sk-button.primary')).toHaveCSS('background-color', 'rgb(138, 21, 56)');
+          const storeAction = page.locator('.store-panel .sk-button.primary');
+          await expect(storeAction).toHaveCSS('background-color', 'rgb(138, 21, 56)');
+          await expect(storeAction).toHaveCSS('color', 'rgb(255, 255, 255)');
+          await storeAction.focus();
+          await expect(storeAction).toHaveCSS('outline-color', scheme === 'dark' ? 'rgb(232, 166, 183)' : 'rgb(138, 21, 56)');
+          await storeAction.hover();
+          await expect(storeAction).toHaveCSS('background-color', 'rgb(111, 16, 45)');
+          expect(await page.locator('.hero .location').evaluate(el => getComputedStyle(el, '::before').backgroundColor)).toBe('rgb(138, 21, 56)');
           await expect(page.locator('.topic-band')).toHaveCSS('background-color', 'rgb(111, 16, 45)');
           for (const section of ['solutions', 'approach', 'services']) {
             await expect(page.locator(`.hero-topics a[href="#${section}"]`)).toBeVisible();
