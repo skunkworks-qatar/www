@@ -4,6 +4,7 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[character]);
 const external = 'target="_blank" rel="noopener noreferrer"';
+const heroImage = 'assets/data-centre-hero.webp';
 const svg = (paths, className = '', size = 24) => `<svg class="${className}" aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 const arrow = svg('<path d="M7 17 17 7M7 7h10v10"/>', 'out-arrow', 16);
 const down = svg('<path d="M12 5v14m-6-6 6 6 6-6"/>', 'out-arrow', 16);
@@ -84,7 +85,7 @@ export function renderPage(copy, { storeReady = commerce.ready } = {}) {
   <meta property="og:description" content="${escape(copy.description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:locale" content="${english ? 'en_QA' : 'ar_QA'}">
-  <meta property="og:image" content="${destinations.site}assets/cloud-readiness.webp">
+  <meta property="og:image" content="${destinations.site}${heroImage}">
   <script src="${prefix}assets/preferences.js"></script>
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/tokens.css">
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/components.css">
@@ -139,7 +140,7 @@ export function renderPage(copy, { storeReady = commerce.ready } = {}) {
           </div>
         </div>
         <div class="hero-media">
-          <img src="${prefix}assets/cloud-readiness.webp" alt="" width="960" height="640" fetchpriority="high">
+          <img src="${prefix}${heroImage}" alt="" width="1536" height="864" fetchpriority="high">
         </div>
       </div>
       <div class="shell"><ul class="hero-topics">${copy.heroTopics.map((text) => `<li>${escape(text)}</li>`).join('')}</ul></div>

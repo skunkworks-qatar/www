@@ -2,7 +2,7 @@
 
 The corporate homepage for [skunkworksqatar.com](https://skunkworksqatar.com/) introduces the Qatar team, business solutions, services and ways to get in touch. Products, prices and purchases belong in the separate Qatar Shopify store. The homepage contains no product catalogue, order forms, quantity controls or price calculations.
 
-Serve the repository root with `python3 -m http.server 8000`. Published pages need no server-side rendering, remote fonts or third-party scripts. The existing local photograph and approved inverse logo are preserved. The Qatar regional skin is applied in `assets/site.css` after the vendored brand resources.
+Serve the repository root with `python3 -m http.server 8000`. Published pages need no server-side rendering, remote fonts or third-party scripts. Both homepages use the supplied data-centre photograph and the approved inverse logo. The Qatar regional skin is applied in `assets/site.css` after the vendored brand resources.
 
 ## Arabic and English
 
@@ -29,11 +29,11 @@ No DNS, Shopify product, pricing, checkout or theme change is made by this codeb
 
 ## Brand sources
 
-- Local tokens, components, cards and the feature photograph: [Skunkworks Design System 1.0.0 at 2dfed7b](https://github.com/skunkworks-africa/brand/tree/2dfed7baeec8ff34a3585647a6189e3624606c5c). Load tokens first. Current brand release and navigation guidance were rechecked at `821efe77731e5bd8af88afbb2aa7f8269155ef4d`; the documented release remains 1.0.0.
+- Local tokens, components and cards: [Skunkworks Design System 1.0.0 at 2dfed7b](https://github.com/skunkworks-africa/brand/tree/2dfed7baeec8ff34a3585647a6189e3624606c5c). Load tokens first. Current brand release and navigation guidance were rechecked at `821efe77731e5bd8af88afbb2aa7f8269155ef4d`; the documented release remains 1.0.0.
 - Navigation: [approved inverse master](https://github.com/skunkworks-africa/www/blob/9bd6ef6093472a6b3aa6b559731b64eb2f9c8018/assets/logo-white.svg) on the Qatar near-black navigation surface, with original proportions and clear space from the [logo guidance](https://brand.skunkworks.africa/logos/).
 - Responsive shell: [navigation guidance](https://brand.skunkworks.africa/navigation/) with Qatar destinations, language choice, theme control and native mobile drawer. The grouped footer adapts the brand structure for Qatar. Both languages and themes follow the [accessibility guidance](https://brand.skunkworks.africa/accessibility/).
 
-- Qatar market accent: Qatar maroon (`#8A1538`) is confined to small decorative borders and rules. White content surfaces, near-black (`#111111`) header and hero, a white hero action and restrained maroon accents define the Qatar banner treatment. Other Group surfaces, actions and neutral light/dark semantic roles remain unchanged. The original hero photograph uses its intrinsic aspect ratio on desktop and mobile. The storefront's dedicated navigation menu mirrors the corporate site's five English destinations, while retaining native catalogue, account, cart and store-contact functionality.
+- Qatar market accent: Qatar maroon (`#8A1538`) is confined to small decorative borders and rules. White content surfaces, near-black (`#111111`) header and hero, a white hero action and restrained maroon accents define the Qatar banner treatment. Other Group surfaces, actions and neutral light/dark semantic roles remain unchanged. The hero and link previews share `assets/data-centre-hero.webp`. The photograph retains its 16:9 proportions on desktop and mobile. The storefront's dedicated navigation menu mirrors the corporate site's five English destinations, while retaining native catalogue, account, cart and store-contact functionality.
 
 ## Checks
 
