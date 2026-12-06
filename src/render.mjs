@@ -15,6 +15,11 @@ const icons = {
   cloud: '<path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9H7Z"/><path d="m9 13 3-3 3 3m-3-3v7"/>',
   ai: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><path d="m12 9 1 2 2 1-2 1-1 2-1-2-2-1 2-1Z"/>'
 };
+const topicIcons = {
+  solutions: icons.cloud,
+  approach: '<path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8m-8 4h5"/>',
+  services: '<path d="m2 9 10-5 10 5-10 5L2 9Zm4 3v5c4 3 8 3 12 0v-5m4-3v7"/>'
+};
 const latin = (text) => `<bdi lang="en" dir="ltr">${escape(text)}</bdi>`;
 const prose = (text, copy) => copy.language === 'ar'
   ? escape(text).replace(/Microsoft 365|Skunkworks Academy|Skunkworks|Office|Windows/g, (name) => latin(name))
@@ -90,7 +95,7 @@ export function renderPage(copy, { storeReady = commerce.ready } = {}) {
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/tokens.css">
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/components.css">
   <link rel="stylesheet" href="${prefix}vendor/skunkworks/cards.css">
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=20261206-academy-navigation">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=20261206-maroon-prestige">
   <script id="site-copy" type="application/json">${runtime}</script>
   <script defer src="${prefix}assets/site.js?v=20261206-academy-navigation"></script>
 </head>
@@ -143,7 +148,10 @@ export function renderPage(copy, { storeReady = commerce.ready } = {}) {
           <img src="${prefix}${heroImage}" alt="" width="1536" height="864" fetchpriority="high">
         </div>
       </div>
-      <div class="shell"><ul class="hero-topics">${copy.heroTopics.map((text) => `<li>${escape(text)}</li>`).join('')}</ul></div>
+      <div class="topic-band"><div class="shell">
+        <ul class="hero-topics">${Object.entries(copy.heroTopics).map(([id, label]) =>
+          `<li><a href="#${id}">${svg(topicIcons[id])}<span>${escape(label)}</span></a></li>`).join('')}</ul>
+      </div></div>
     </section>
     <section id="about" class="about section" tabindex="-1" aria-labelledby="about-title">
       <div class="shell about-layout">
