@@ -395,3 +395,68 @@ html:lang(ar) .location { font-family: var(--sk-font); }
   border-color: #e5e5e5;
   color: var(--qa-banner-bg);
 }
+
+/* Native disclosure follows the shared Design System navigation pattern.
+   The approved inverse master and near-black header remain unchanged. */
+.academy-menu { min-inline-size: 0; }
+.academy-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+  min-block-size: 44px;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.academy-menu > summary::-webkit-details-marker { display: none; }
+.academy-chevron {
+  display: inline-block;
+  inline-size: .5rem;
+  block-size: .5rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  flex: none;
+}
+html[dir="rtl"] .academy-chevron { transform: rotate(-45deg); }
+.academy-menu[open] > summary { text-decoration: underline; text-underline-offset: .22em; }
+#site-nav > .academy-menu { position: relative; }
+#site-nav .academy-menu > summary { font-size: .9375rem; padding-block: var(--sk-space-2); }
+#site-nav .academy-panel {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  inline-size: 17rem;
+  max-inline-size: calc(100vw - 2rem);
+  padding: var(--sk-space-2);
+  border: 1px solid var(--sk-group-steel-gray);
+  border-block-start: 3px solid var(--qa-maroon);
+  border-radius: var(--sk-radius);
+  color: var(--qa-banner-fg);
+  background: var(--qa-banner-bg);
+  box-shadow: 0 12px 24px rgb(0 0 0 / .24);
+}
+#site-nav .academy-panel a {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: var(--sk-space-3);
+  overflow-wrap: anywhere;
+}
+#site-nav .academy-panel a:hover { background: rgb(255 255 255 / .12); }
+.academy-panel .academy-account-link { border-block-start: 1px solid currentColor; }
+.drawer-nav .academy-menu > summary {
+  padding: var(--sk-space-3);
+  border-radius: var(--sk-radius);
+}
+.drawer-nav .academy-menu > summary:hover { background: var(--sk-hover); }
+.drawer-nav .academy-panel { padding-inline-start: var(--sk-space-3); }
+.drawer-nav .academy-panel a { font-weight: 400; }
+.footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 64rem) {
+  /* Without script, keep disclosures in flow instead of covering content. */
+  #site-nav .academy-panel { position: static; margin-block-end: var(--sk-space-2); }
+}
+@media (max-width: 26rem) {
+  .footer-nav { grid-template-columns: minmax(0, 1fr); }
+}
