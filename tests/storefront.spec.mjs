@@ -5,6 +5,15 @@ import { renderPage } from '../src/render.mjs';
 
 const require = createRequire(import.meta.url);
 const storeHost = 'store.skunkworksqatar.com';
+const storeLinksFor = (locale) => locale.key === 'en' ? {
+  home: 'https://store.skunkworksqatar.com/en/',
+  products: 'https://store.skunkworksqatar.com/en/collections/all',
+  privacy: 'https://store.skunkworksqatar.com/en/policies/privacy-policy'
+} : {
+  home: 'https://store.skunkworksqatar.com/',
+  products: 'https://store.skunkworksqatar.com/collections/all',
+  privacy: 'https://store.skunkworksqatar.com/policies/privacy-policy'
+};
 const sections = ['about', 'solutions', 'services', 'approach', 'store', 'contact'];
 const locales = [
   { key: 'ar', language: 'ar-QA', path: '/', direction: 'rtl' },
@@ -250,7 +259,7 @@ for (const locale of locales) {
       } else if (url.hostname === storeHost) {
         expect(commerce.ready).toBe(true);
         expect(url.protocol).toBe('https:');
-        expect(['/', '/collections/all', '/policies/privacy-policy']).toContain(url.pathname);
+        expect(Object.values(storeLinksFor(locale))).toContain(href);
       } else if (Object.values(destinations.academy).includes(href)) {
         expect(url.protocol).toBe('https:');
       } else {
@@ -260,10 +269,10 @@ for (const locale of locales) {
       }
     }
     const storeLink = page.locator('#site-nav > .nav-store');
-    await expect(storeLink).toHaveAttribute('href', commerce.ready ? destinations.store : '#store');
+    await expect(storeLink).toHaveAttribute('href', commerce.ready ? storeLinksFor(locale).home : '#store');
     if (commerce.ready) {
       await expect(page.locator('.store-status')).toHaveCount(0);
-      await expect(page.locator('.store-action')).toHaveAttribute('href', destinations.store);
+      await expect(page.locator('.store-action')).toHaveAttribute('href', storeLinksFor(locale).home);
     } else {
       await expect(page.locator('.store-status')).toBeVisible();
       await expect(page.locator('.store-domain')).toContainText(storeHost);
@@ -303,10 +312,11 @@ for (const locale of locales) {
       const commerceLinks = result.links.filter((href) => /^https:\/\/store\.skunkworksqatar\.com\//.test(href));
       if (storeReady) {
         expect(commerceLinks).toEqual(expect.arrayContaining([
-          destinations.store, destinations.storeProducts, destinations.storePrivacy
+          ...Object.values(storeLinksFor(locale))
         ]));
-        expect(result.action).toBe(destinations.store);
-        expect(result.headerStore).toBe(destinations.store);
+        expect([...new Set(commerceLinks)].sort()).toEqual(Object.values(storeLinksFor(locale)).sort());
+        expect(result.action).toBe(storeLinksFor(locale).home);
+        expect(result.headerStore).toBe(storeLinksFor(locale).home);
       } else {
         expect(commerceLinks).toEqual([]);
         expect(result.action).toMatch(/^https:\/\/wa\.me\/97466770716/);
