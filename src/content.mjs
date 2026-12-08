@@ -4,6 +4,11 @@ export const destinations = {
   store: 'https://store.skunkworksqatar.com/',
   storeProducts: 'https://store.skunkworksqatar.com/collections/all',
   storePrivacy: 'https://store.skunkworksqatar.com/policies/privacy-policy',
+  storeEnglish: {
+    home: 'https://store.skunkworksqatar.com/en/',
+    products: 'https://store.skunkworksqatar.com/en/collections/all',
+    privacy: 'https://store.skunkworksqatar.com/en/policies/privacy-policy'
+  },
   academy: {
     academyHome: 'https://www.skunkworksacademy.com/',
     academyCourses: 'https://www.skunkworksacademy.com/courses',
